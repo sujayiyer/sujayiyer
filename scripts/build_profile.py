@@ -31,6 +31,9 @@ LOGIN = CONFIG["login"]
 
 # ---------------------------------------------------------------- stats ----
 
+# Build/config files GitHub counts as "languages"; leave them off the card.
+NOT_LANGUAGES = {"Makefile", "Dockerfile", "Procfile", "Batchfile", "CMake", "Nix", "HCL"}
+
 GQL = """
 query($login: String!, $from: DateTime, $to: DateTime) {
   user(login: $login) {
@@ -101,7 +104,8 @@ def live_stats(token: str) -> dict:
         "contributed": user["repositoriesContributedTo"]["totalCount"],
         "stars": sum(r["stargazerCount"] for r in repos),
         "commits": commits,
-        "languages": sorted(lang_bytes, key=lang_bytes.get, reverse=True),
+        "languages": [l for l in sorted(lang_bytes, key=lang_bytes.get, reverse=True)
+                      if l not in NOT_LANGUAGES],
         "days": days,
         "sample": False,
     }
@@ -204,7 +208,7 @@ def build_card(stats: dict) -> str:
         "stars": fmt(stats["stars"]),
         "commits": fmt(stats["commits"]),
         "contributions": fmt(sum(n for _, n in stats["days"])),
-        "longest_streak": f"{longest} days (now: {current})",
+        "longest_streak": f"{longest} day{'' if longest == 1 else 's'} (now: {current})",
         "followers": fmt(stats["followers"]),
     }
 
@@ -257,14 +261,14 @@ def build_card(stats: dict) -> str:
 
 # ------------------------------------------------------ elevation chart ----
 
-def smooth_path(pts: list[tuple[float, float]]) -> str:
-    """Catmull-Rom through pts, as cubic Béziers."""
+def smooth_path(pts: list[tuple[float, float]], floor: float) -> str:
+    """Catmull-Rom through pts, as cubic Béziers; control points never dip below floor."""
     d = f"M{pts[0][0]:.1f},{pts[0][1]:.1f}"
     for i in range(len(pts) - 1):
         p0, p1, p2 = pts[max(i - 1, 0)], pts[i], pts[i + 1]
         p3 = pts[min(i + 2, len(pts) - 1)]
-        c1 = (p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6)
-        c2 = (p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6)
+        c1 = (p1[0] + (p2[0] - p0[0]) / 6, min(floor, p1[1] + (p2[1] - p0[1]) / 6))
+        c2 = (p2[0] - (p3[0] - p1[0]) / 6, min(floor, p2[1] - (p3[1] - p1[1]) / 6))
         d += f" C{c1[0]:.1f},{c1[1]:.1f} {c2[0]:.1f},{c2[1]:.1f} {p2[0]:.1f},{p2[1]:.1f}"
     return d
 
@@ -287,7 +291,7 @@ def build_elevation(stats: dict) -> str:
     WIDTH, H = 1021, 318
     L, R, TOP, BASE = 40, WIDTH - 40, 118, 270
     step = (R - L) / (len(totals) - 1)
-    yf = lambda v: BASE - (BASE - TOP) * (v / peak) ** 0.8
+    yf = lambda v: BASE - (BASE - TOP) * (v / peak) ** 0.6
 
     front = [(L + i * step, yf(v)) for i, v in enumerate(totals)]
     # A softer range behind: 4-week rolling max, lifted a bit, for depth.
@@ -296,7 +300,7 @@ def build_elevation(stats: dict) -> str:
     back = [(L + i * step, yf(min(peak, v * 1.35)) - 10) for i, v in enumerate(back_vals)]
 
     def area(pts):
-        return smooth_path(pts) + f" L{R:.1f},{BASE} L{L:.1f},{BASE} Z"
+        return smooth_path(pts, BASE) + f" L{R:.1f},{BASE} L{L:.1f},{BASE} Z"
 
     snow_line = yf(peak * 0.62)
     zig, x, k = [f"M{L},{TOP - 30}", f"L{R},{TOP - 30}"], R, 0
@@ -308,6 +312,7 @@ def build_elevation(stats: dict) -> str:
     snow = " ".join(zig)
     sx, sy = front[summit_i]
     summit_week = dt.date.fromisoformat(weeks[summit_i][0][0])
+    fd = 14 if sx < R - 120 else -14   # flag direction
 
     months = []
     for i, w in enumerate(weeks):
@@ -344,11 +349,11 @@ text{{white-space:pre}}.bg{{fill:#0d1117}}.dim{{fill:#6e7681}}.head{{fill:#e6edf
 <g class="rise"><path class="back" d="{area(back)}" opacity=".8"/></g>
 <g class="rise" style="animation-delay:.15s"><path class="front" d="{area(front)}"/>
 <path class="snow" clip-path="url(#mtn)" d="{snow}" opacity=".9"/></g>
-<path class="ridge draw" d="{smooth_path(front)}"/>
+<path class="ridge draw" d="{smooth_path(front, BASE)}"/>
 <line class="base" x1="{L}" x2="{R}" y1="{BASE}" y2="{BASE}"/>
 <g class="flag"><line x1="{sx:.1f}" x2="{sx:.1f}" y1="{sy:.1f}" y2="{sy - 26:.1f}" stroke="#f85149" stroke-width="1.5"/>
-<path d="M{sx:.1f},{sy - 26:.1f} l14,5 l-14,5 Z" fill="#f85149"/>
-<text class="dim" x="{sx + (18 if sx < R - 120 else -6):.1f}" y="{sy - 16:.1f}" font-size="11px" text-anchor="{'start' if sx < R - 120 else 'end'}">summit · {peak}</text></g>
+<path d="M{sx:.1f},{sy - 26:.1f} l{fd},5 l{-fd},5 Z" fill="#f85149"/>
+<text class="dim" x="{sx + (18 if sx < R - 120 else -18):.1f}" y="{sy - 16:.1f}" font-size="11px" text-anchor="{'start' if sx < R - 120 else 'end'}">summit · {peak}</text></g>
 {''.join(months)}
 {sample}
 </svg>
