@@ -1,0 +1,29 @@
+{
+  "login": "sujayiyer",
+  "handle": "sujay",
+  "card": [
+    {"section": "sujay@github"},
+    {"key": "Driver", "value": "Sujay"},
+    {"key": "Garage", "value": "Germany"},
+    {"key": "Odometer", "value": "{uptime}"},
+    {"key": "Engine", "value": "AI + data engineering"},
+    {"key": "Status", "value": "building"},
+    {},
+    {"key": "Drivetrain.Languages", "value": "{languages}"},
+    {"key": "Drivetrain.Data", "value": "SQL, dbt, Dagster, pandera"},
+    {"key": "Drivetrain.ML", "value": "PyTorch, RAG, Ollama, agents"},
+    {},
+    {"key": "Builds.Data", "value": "av-sensor-data-pipeline, power-prices-etl"},
+    {"key": "Builds.Agents", "value": "agentic-data-cleaner, rag-for-iso26262"},
+    {"key": "Builds.Sim", "value": "surrogate-model-for-fem-simulations"},
+    {"key": "Weekends", "value": "exploring mountains"},
+    {},
+    {"section": "Trip computer"},
+    {"key": "Repos", "value": "{repos}"},
+    {"key": "Stars", "value": "{stars}"},
+    {"key": "Commits", "value": "{commits}"},
+    {"key": "Contributions (12 mo)", "value": "{contributions}"},
+    {"key": "Longest streak", "value": "{longest_streak}"},
+    {"key": "Followers", "value": "{followers}"}
+  ]
+}
