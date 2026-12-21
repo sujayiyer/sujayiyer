@@ -9,7 +9,7 @@
 <text class="l" style="animation-delay:0.30s" x="28" y="48"><tspan class="key">sujay@github</tspan> <tspan class="dim">─────────────────────────────────────────────────</tspan></text>
 <text class="l" style="animation-delay:0.37s" x="28" y="68"><tspan class="dim">. </tspan><tspan class="key">Driver</tspan>:<tspan class="dim"> .............................................. </tspan><tspan class="val">Sujay</tspan></text>
 <text class="l" style="animation-delay:0.44s" x="28" y="88"><tspan class="dim">. </tspan><tspan class="key">Garage</tspan>:<tspan class="dim"> ............................................ </tspan><tspan class="val">Germany</tspan></text>
-<text class="l" style="animation-delay:0.51s" x="28" y="108"><tspan class="dim">. </tspan><tspan class="key">Odometer</tspan>:<tspan class="dim"> ........................ </tspan><tspan class="val">1 year, 7 months, 15 days</tspan></text>
+<text class="l" style="animation-delay:0.51s" x="28" y="108"><tspan class="dim">. </tspan><tspan class="key">Odometer</tspan>:<tspan class="dim"> ........................ </tspan><tspan class="val">1 year, 7 months, 16 days</tspan></text>
 <text class="l" style="animation-delay:0.58s" x="28" y="128"><tspan class="dim">. </tspan><tspan class="key">Engine</tspan>:<tspan class="dim"> .............................. </tspan><tspan class="val">AI + data engineering</tspan></text>
 <text class="l" style="animation-delay:0.65s" x="28" y="148"><tspan class="dim">. </tspan><tspan class="key">Status</tspan>:<tspan class="dim"> ........................................... </tspan><tspan class="val">building</tspan></text>
 <text class="l" style="animation-delay:0.79s" x="28" y="188"><tspan class="dim">. </tspan><tspan class="key">Drivetrain.Languages</tspan>:<tspan class="dim"> .. </tspan><tspan class="val">TypeScript, Python, Jupyter Notebo…</tspan></text>
@@ -24,7 +24,7 @@
 <text class="l" style="animation-delay:1.56s" x="28" y="408"><tspan class="dim">. </tspan><tspan class="key">Stars</tspan>:<tspan class="dim"> ................................................... </tspan><tspan class="val">1</tspan></text>
 <text class="l" style="animation-delay:1.63s" x="28" y="428"><tspan class="dim">. </tspan><tspan class="key">Commits</tspan>:<tspan class="dim"> ................................................ </tspan><tspan class="val">52</tspan></text>
 <text class="l" style="animation-delay:1.70s" x="28" y="448"><tspan class="dim">. </tspan><tspan class="key">Contributions (12 mo)</tspan>:<tspan class="dim"> .................................. </tspan><tspan class="val">63</tspan></text>
-<text class="l" style="animation-delay:1.77s" x="28" y="468"><tspan class="dim">. </tspan><tspan class="key">Longest streak</tspan>:<tspan class="dim"> ............................ </tspan><tspan class="val">2 days (now: 2)</tspan></text>
+<text class="l" style="animation-delay:1.77s" x="28" y="468"><tspan class="dim">. </tspan><tspan class="key">Longest streak</tspan>:<tspan class="dim"> ............................ </tspan><tspan class="val">2 days (now: 0)</tspan></text>
 <text class="l" style="animation-delay:1.84s" x="28" y="488"><tspan class="dim">. </tspan><tspan class="key">Followers</tspan>:<tspan class="dim"> ............................................... </tspan><tspan class="val">0</tspan></text>
 <text class="l" style="animation-delay:1.91s" x="28" y="508"><tspan class="key">sujay</tspan><tspan class="dim">@github:~$ </tspan><tspan class="acc">git push origin weekend --to=alps</tspan> <tspan class="cur">▍</tspan></text>
 </svg>
